@@ -7,13 +7,13 @@
 - **小故事**：晝與涼的日常日文故事。
 - **文法整理**：依 N1～N5 分級，整理句型、說明及例句。
 - **單字本**：依 N1～N5 分級，整理日文、假名、中文意思及例句。
-- **角色介紹**：保存晝與涼已確認的角色設定。
+- **每日故事插畫**：同一天的故事共用一張代表插畫，並可依日期回顧。\n- **角色介紹**：保存晝與涼已確認的角色設定。
 
 ## 新增內容的位置
 
 主要內容資料放在 `data/content.js`：
 
-- `stories`：新增故事物件，欄位為 `title`、`date`、`level`、`summary`、`content`。
+- `stories`：新增故事物件，欄位為 `title`、`date`、`level`、`summary`、`content`，並可加入 `image`（圖片路徑）與 `daySummary`（當日故事總結）。同一天的故事請使用相同圖片路徑。圖片放在 `assets/images/`，建議以日期命名，例如 `2026-12-22.png`。
 - `grammar`：新增文法物件，欄位為 `level`、`title`、`category`、`explanation`、`example`、`translation`。
 - `vocabulary`：新增單字物件，欄位為 `level`、`word`、`reading`、`meaning`、`example`。
 
