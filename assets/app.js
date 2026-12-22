@@ -59,14 +59,21 @@
   window.scrollTo(0,y);
   requestAnimationFrame(()=>{window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));});
  };
+ let navigationSequence=0,navigationController=null;
  async function navigatePage(href,addHistory){
+  const sequence=++navigationSequence;
+  if(navigationController)navigationController.abort();
+  navigationController=new AbortController();
   pageScrollPositions.set(activePagePath,window.scrollY);
   const target=new URL(href,location.href);
   if(target.origin!==location.origin){location.href=target.href;return;}
   try{
-   const response=await fetch(target.href,{credentials:"same-origin"});
+   const response=await fetch(target.href,{credentials:"same-origin",signal:navigationController.signal});
+   if(sequence!==navigationSequence)return;
    if(!response.ok)throw new Error("Page request failed");
-   const html=await response.text(),doc=new DOMParser().parseFromString(html,"text/html");
+   const html=await response.text();
+   if(sequence!==navigationSequence)return;
+   const doc=new DOMParser().parseFromString(html,"text/html");
    const nextMain=doc.querySelector("main#content-area"),currentMain=document.querySelector("main#content-area");
    if(!nextMain||!currentMain)throw new Error("Page content missing");
    closePreview();currentMain.replaceWith(nextMain);document.title=doc.title||document.title;
@@ -75,7 +82,10 @@
    activePagePath=target.pathname;
    initPage();
    restorePageScroll(target.pathname);
-  }catch(error){location.href=target.href;}
+  }catch(error){
+   if(error.name==="AbortError"||sequence!==navigationSequence)return;
+   console.error("頁面切換失敗，保留目前頁面：",error);
+  }
  }
  document.addEventListener("click",async event=>{
   const imageLink=event.target.closest("a[data-image-preview]");
