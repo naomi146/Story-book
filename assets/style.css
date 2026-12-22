@@ -152,3 +152,6 @@ body.image-lightbox-open{overflow:hidden}
  .story-fold-content{padding-top:4px}
 }
 @media(min-width:761px){.story-fold{display:flex}.story-fold>summary{display:contents}.story-fold>summary h3{order:2}.story-fold>summary .card-meta{order:1}.story-fold>summary p{order:3}.story-fold-hint{display:none}.story-fold-content{display:contents}.story-fold-content>.story-japanese{order:4}.story-fold-content>.correction-details{order:5}}
+
+/* 修正 details 的內容區在手機版被 display:contents 覆蓋，確保收合時全文隱藏 */
+@media(max-width:760px){.daily-story-cards details.story-fold:not([open])>.story-fold-content{display:none!important}.daily-story-cards details.story-fold[open]>.story-fold-content{display:block!important}}
