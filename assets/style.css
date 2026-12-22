@@ -88,27 +88,27 @@ body.image-lightbox-open{overflow:hidden}
 .hero-art img{opacity:.8;-webkit-mask-image:radial-gradient(ellipse 88% 86% at center,#000 55%,rgba(0,0,0,.94) 68%,rgba(0,0,0,.72) 79%,rgba(0,0,0,.38) 89%,transparent 100%);mask-image:radial-gradient(ellipse 88% 86% at center,#000 55%,rgba(0,0,0,.94) 68%,rgba(0,0,0,.72) 79%,rgba(0,0,0,.38) 89%,transparent 100%)}
 
 
-/* Hero 插畫：橢圓水彩暈染邊緣，保留 80% 透明度 */
+/* Hero 插畫：擴大橢圓水彩暈染範圍，保留 80% 透明度 */
 .hero-art img{
   opacity:.8;
   -webkit-mask-image:
-    radial-gradient(ellipse 86% 73% at 50% 49%,
-      #000 48%,
-      rgba(0,0,0,.98) 57%,
-      rgba(0,0,0,.88) 65%,
-      rgba(0,0,0,.66) 73%,
-      rgba(0,0,0,.34) 82%,
-      rgba(0,0,0,.12) 89%,
-      transparent 97%);
+    radial-gradient(ellipse 100% 88% at 50% 49%,
+      #000 38%,
+      rgba(0,0,0,.98) 50%,
+      rgba(0,0,0,.88) 62%,
+      rgba(0,0,0,.68) 74%,
+      rgba(0,0,0,.40) 86%,
+      rgba(0,0,0,.14) 96%,
+      transparent 100%);
   mask-image:
-    radial-gradient(ellipse 86% 73% at 50% 49%,
-      #000 48%,
-      rgba(0,0,0,.98) 57%,
-      rgba(0,0,0,.88) 65%,
-      rgba(0,0,0,.66) 73%,
-      rgba(0,0,0,.34) 82%,
-      rgba(0,0,0,.12) 89%,
-      transparent 97%);
+    radial-gradient(ellipse 100% 88% at 50% 49%,
+      #000 38%,
+      rgba(0,0,0,.98) 50%,
+      rgba(0,0,0,.88) 62%,
+      rgba(0,0,0,.68) 74%,
+      rgba(0,0,0,.40) 86%,
+      rgba(0,0,0,.14) 96%,
+      transparent 100%);
   filter:saturate(.82) brightness(1.025) contrast(.94)
     drop-shadow(0 10px 16px rgba(166,126,112,.10))
     drop-shadow(0 18px 28px rgba(166,126,112,.07));
