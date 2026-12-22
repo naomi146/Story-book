@@ -16,3 +16,10 @@
 .site-header nav a{display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;transition:background-color .2s ease,color .2s ease}
 .site-header nav a[aria-current="page"]{color:var(--rose-dark);background:rgba(201,143,145,.17);border:0}
 .site-header nav a:hover{color:var(--rose-dark);background:rgba(201,143,145,.09)}
+/* 目前分頁：在原有導覽文字後方加上小橢圓襯底，不改變導覽版面 */
+.site-header nav{align-items:center}
+.site-header nav a{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border:0;transition:color .2s ease}
+.site-header nav a::before{content:"";position:absolute;z-index:-1;width:36px;height:25px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);border-radius:50%;background:rgba(201,143,145,.18);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.site-header nav a[aria-current="page"]{color:var(--rose-dark);border:0}
+.site-header nav a[aria-current="page"]::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.site-header nav a:hover::before{opacity:.55;transform:translate(-50%,-50%) scale(1)}
