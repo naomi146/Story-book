@@ -27,6 +27,24 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Generate optimized illustration thumbnails
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          source = Path("assets/images")
+          target = source / "thumbs"
+          target.mkdir(parents=True, exist_ok=True)
+          for path in source.iterdir():
+              if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
+                  continue
+              with Image.open(path) as original:
+                  image = ImageOps.exif_transpose(original)
+                  image.thumbnail((1000, 1000), Image.Resampling.LANCZOS)
+                  image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+                  image.save(target / (path.stem + ".webp"), "WEBP", quality=80, method=6)
+          PY
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
