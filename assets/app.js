@@ -52,10 +52,20 @@
  const previewImage=preview.querySelector(".image-lightbox-content");
  const closePreview=()=>{preview.hidden=true;previewImage.removeAttribute("src");document.body.classList.remove("image-lightbox-open");};
  if("scrollRestoration" in history)history.scrollRestoration="manual";
- const pageScrollPositions=new Map([[location.pathname,window.scrollY]]);
+ const pageScrollPositions=new Map();
  let activePagePath=location.pathname;
+ let sharedScrollY=window.scrollY;
+ const isStatsFrozen=()=>{
+  const dashboard=document.querySelector(".home-dashboard");
+  return !!dashboard&&dashboard.getBoundingClientRect().top<=0;
+ };
+ window.addEventListener("scroll",()=>{
+  if(isStatsFrozen())pageScrollPositions.set(activePagePath,window.scrollY);
+  else sharedScrollY=window.scrollY;
+ },{passive:true});
  const restorePageScroll=path=>{
-  const y=pageScrollPositions.get(path)??0;
+  const frozen=isStatsFrozen();
+  const y=frozen?(pageScrollPositions.get(path)??sharedScrollY):sharedScrollY;
   window.scrollTo(0,y);
   requestAnimationFrame(()=>{window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));});
  };
@@ -64,7 +74,8 @@
   const sequence=++navigationSequence;
   if(navigationController)navigationController.abort();
   navigationController=new AbortController();
-  pageScrollPositions.set(activePagePath,window.scrollY);
+  if(isStatsFrozen())pageScrollPositions.set(activePagePath,window.scrollY);
+  else sharedScrollY=window.scrollY;
   const target=new URL(href,location.href);
   if(target.origin!==location.origin){location.href=target.href;return;}
   try{
