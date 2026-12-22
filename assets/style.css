@@ -23,3 +23,8 @@
 .site-header nav a[aria-current="page"]{color:var(--rose-dark);border:0}
 .site-header nav a[aria-current="page"]::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .site-header nav a:hover::before{opacity:.55;transform:translate(-50%,-50%) scale(1)}
+
+
+/* 統計導覽列：向下捲動至頁面頂端時固定，方便隨時切換分頁 */
+.home-dashboard{position:sticky;top:78px;z-index:4;background:#fffdfa;box-shadow:0 5px 14px rgba(64,58,56,.045)}
+@media(max-width:760px){.home-dashboard{top:108px}}
