@@ -23,7 +23,8 @@ window.STORYBOOK_CONTENT = {
         "将来、涼は医者になり、昼は弁護士になります。今、二人は大学生です。",
         "涼は医者になりたいです。でも、昼は弁護士になりたいです。",
         "涼と昼は二人とも大学生です。涼は医学が好きです。たまに弁護士にもなりたいと思います。昼は弁護士になりたいので、一生懸命勉強します。"
-      ]
+      ],
+      "image": "assets/images/2026-12-17.svg"
     },
     {
       "title": "涼と昼の日常—朝",
@@ -54,7 +55,8 @@ window.STORYBOOK_CONTENT = {
         "涼の髪色は白に近い薄いピンク色です。でも、目は薄いオレンジ色と薄いピンク色です。",
         "涼の瞳は、薄いオレンジ色と淡いピンク色が混ざった色です。",
         "昼の髪型は七三分けです。"
-      ]
+      ],
+      "image": "assets/images/2026-12-18.svg"
     }
   ],
   "grammar": [
@@ -84,26 +86,152 @@ window.STORYBOOK_CONTENT = {
     }
   ],
   "vocabulary": [
-    {"level":"N5","word":"大学生","reading":"だいがくせい","meaning":"大學生","example":"二人は大学生です。"},
-    {"level":"N5","word":"医者","reading":"いしゃ","meaning":"醫生","example":"涼は医者になりたいです。"},
-    {"level":"N5","word":"弁護士","reading":"べんごし","meaning":"律師","example":"昼は弁護士になりたいです。"},
-    {"level":"N5","word":"医学","reading":"いがく","meaning":"醫學","example":"涼は医学が好きです。"},
-    {"level":"N5","word":"将来","reading":"しょうらい","meaning":"將來","example":"将来、医者になりたいです。"},
-    {"level":"N5","word":"一生懸命","reading":"いっしょうけんめい","meaning":"努力地、認真地","example":"昼は一生懸命勉強します。"},
-    {"level":"N5","word":"勉強する","reading":"べんきょうする","meaning":"讀書、學習","example":"昼は弁護士になるために勉強します。"},
-    {"level":"未分類","word":"朝ごはん","reading":"あさごはん","meaning":"早餐","example":"朝ごはん食べたい？"},
-    {"level":"未分類","word":"眠い","reading":"ねむい","meaning":"想睡、睏","example":"えー、眠い……。"},
-    {"level":"未分類","word":"後で","reading":"あとで","meaning":"稍後、之後","example":"また後でもいい？"},
-    {"level":"未分類","word":"寝る","reading":"ねる","meaning":"睡覺","example":"このまま寝てていいよー。"},
-    {"level":"未分類","word":"優しい","reading":"やさしい","meaning":"溫柔的","example":"昼は優しいですが、厳しいところもあります。"},
-    {"level":"未分類","word":"厳しい","reading":"きびしい","meaning":"嚴格的","example":"昼は優しいですが、厳しいところもあります。"},
-    {"level":"未分類","word":"特に","reading":"とくに","meaning":"特別、尤其","example":"特に、涼と話すときはとても優しいです。"},
-    {"level":"未分類","word":"話す","reading":"はなす","meaning":"說話、交談","example":"涼と話すときはとても優しいです。"},
-    {"level":"未分類","word":"真面目","reading":"まじめ","meaning":"認真","example":"昼は勉強するときは真面目です。"},
-    {"level":"未分類","word":"リラックスする","reading":"りらっくすする","meaning":"放鬆","example":"涼と一緒にいるときはリラックスしています。"},
-    {"level":"未分類","word":"髪色","reading":"かみいろ","meaning":"髮色","example":"涼の髪色は白に近い薄いピンク色です。"},
-    {"level":"未分類","word":"瞳","reading":"ひとみ","meaning":"眼睛、瞳孔","example":"涼の瞳は、薄いオレンジ色と淡いピンク色が混ざった色です。"},
-    {"level":"未分類","word":"混ざる","reading":"まざる","meaning":"混合、混在","example":"二つの色が混ざっています。"},
-    {"level":"未分類","word":"七三分け","reading":"しちさんわけ","meaning":"七三分髮型","example":"昼の髪型は七三分けです。"}
+    {
+      "level": "N4",
+      "word": "大学生",
+      "reading": "だいがくせい",
+      "meaning": "大學生",
+      "example": "二人は大学生です。"
+    },
+    {
+      "level": "N4",
+      "word": "医者",
+      "reading": "いしゃ",
+      "meaning": "醫生",
+      "example": "涼は医者になりたいです。"
+    },
+    {
+      "level": "補充詞",
+      "word": "弁護士",
+      "reading": "べんごし",
+      "meaning": "律師",
+      "example": "昼は弁護士になりたいです。"
+    },
+    {
+      "level": "補充詞",
+      "word": "医学",
+      "reading": "いがく",
+      "meaning": "醫學",
+      "example": "涼は医学が好きです。"
+    },
+    {
+      "level": "N3",
+      "word": "将来",
+      "reading": "しょうらい",
+      "meaning": "將來",
+      "example": "将来、医者になりたいです。"
+    },
+    {
+      "level": "N3",
+      "word": "一生懸命",
+      "reading": "いっしょうけんめい",
+      "meaning": "努力地、認真地",
+      "example": "昼は一生懸命勉強します。"
+    },
+    {
+      "level": "N5",
+      "word": "勉強する",
+      "reading": "べんきょうする",
+      "meaning": "讀書、學習",
+      "example": "昼は弁護士になるために勉強します。"
+    },
+    {
+      "level": "N5",
+      "word": "朝ごはん",
+      "reading": "あさごはん",
+      "meaning": "早餐",
+      "example": "朝ごはん食べたい？"
+    },
+    {
+      "level": "N4",
+      "word": "眠い",
+      "reading": "ねむい",
+      "meaning": "想睡、睏",
+      "example": "えー、眠い……。"
+    },
+    {
+      "level": "N5",
+      "word": "後で",
+      "reading": "あとで",
+      "meaning": "稍後、之後",
+      "example": "また後でもいい？"
+    },
+    {
+      "level": "N5",
+      "word": "寝る",
+      "reading": "ねる",
+      "meaning": "睡覺",
+      "example": "このまま寝てていいよー。"
+    },
+    {
+      "level": "N4",
+      "word": "優しい",
+      "reading": "やさしい",
+      "meaning": "溫柔的",
+      "example": "昼は優しいですが、厳しいところもあります。"
+    },
+    {
+      "level": "N3",
+      "word": "厳しい",
+      "reading": "きびしい",
+      "meaning": "嚴格的",
+      "example": "昼は優しいですが、厳しいところもあります。"
+    },
+    {
+      "level": "N3",
+      "word": "特に",
+      "reading": "とくに",
+      "meaning": "特別、尤其",
+      "example": "特に、涼と話すときはとても優しいです。"
+    },
+    {
+      "level": "N5",
+      "word": "話す",
+      "reading": "はなす",
+      "meaning": "說話、交談",
+      "example": "涼と話すときはとても優しいです。"
+    },
+    {
+      "level": "N3",
+      "word": "真面目",
+      "reading": "まじめ",
+      "meaning": "認真",
+      "example": "昼は勉強するときは真面目です。"
+    },
+    {
+      "level": "補充詞",
+      "word": "リラックスする",
+      "reading": "りらっくすする",
+      "meaning": "放鬆",
+      "example": "涼と一緒にいるときはリラックスしています。"
+    },
+    {
+      "level": "補充詞",
+      "word": "髪色",
+      "reading": "かみいろ",
+      "meaning": "髮色",
+      "example": "涼の髪色は白に近い薄いピンク色です。"
+    },
+    {
+      "level": "N2",
+      "word": "瞳",
+      "reading": "ひとみ",
+      "meaning": "眼睛、瞳孔",
+      "example": "涼の瞳は、薄いオレンジ色と淡いピンク色が混ざった色です。"
+    },
+    {
+      "level": "N2",
+      "word": "混ざる",
+      "reading": "まざる",
+      "meaning": "混合、混在",
+      "example": "二つの色が混ざっています。"
+    },
+    {
+      "level": "補充詞",
+      "word": "七三分け",
+      "reading": "しちさんわけ",
+      "meaning": "七三分髮型",
+      "example": "昼の髪型は七三分けです。"
+    }
   ]
 };
