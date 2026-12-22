@@ -4,7 +4,7 @@
  const stories=Array.isArray(data.stories)?data.stories:[],grammar=Array.isArray(data.grammar)?data.grammar:[],vocabulary=Array.isArray(data.vocabulary)?data.vocabulary:[];
  if($("story-count"))$("story-count").textContent=stories.length;if($("grammar-count"))$("grammar-count").textContent=grammar.length;if($("vocab-count"))$("vocab-count").textContent=vocabulary.length;
  const validImage=v=>{const s=String(v||"").trim();return s.startsWith("https://")||(s.startsWith("assets/images/")&&!s.includes(".."))?safe(s):""};
- function storyMonth(date){const m=String(date||"").match(/^(\\d{4})[-/年](\\d{1,2})/);return m?m[1]+"-"+String(m[2]).padStart(2,"0"):"";}
+ function storyMonth(date){const m=String(date||"").match(/^(\d{4})[-/年](\d{1,2})/);return m?m[1]+"-"+String(m[2]).padStart(2,"0"):"";}
  const monthSelect=$("story-month");
  if(monthSelect){
   const months=[...new Set(stories.map(x=>storyMonth(x.date)).filter(Boolean))].sort().reverse();
