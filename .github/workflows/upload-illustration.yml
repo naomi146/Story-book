@@ -1,0 +1,90 @@
+name: Upload daily illustration
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Illustration date (YYYY-MM-DD)"
+        required: true
+        type: string
+      format:
+        description: "Original image format"
+        required: true
+        type: choice
+        options:
+          - webp
+          - png
+          - jpg
+      image_base64:
+        description: "Single image file encoded as Base64 (run once per image)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upload-daily-illustration
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Decode and validate image
+        env:
+          IMAGE_DATE: ${{ inputs.date }}
+          IMAGE_FORMAT: ${{ inputs.format }}
+          IMAGE_BASE64: ${{ inputs.image_base64 }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import binascii
+          import os
+          import re
+          from pathlib import Path
+
+          date = os.environ["IMAGE_DATE"]
+          fmt = os.environ["IMAGE_FORMAT"]
+          payload = "".join(os.environ["IMAGE_BASE64"].split())
+
+          if not re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", date):
+              raise SystemExit("Date must use YYYY-MM-DD.")
+          if fmt not in {"webp", "png", "jpg"}:
+              raise SystemExit("Unsupported image format.")
+          try:
+              data = base64.b64decode(payload, validate=True)
+          except (binascii.Error, ValueError) as exc:
+              raise SystemExit(f"Invalid Base64 input: {exc}")
+
+          if not data or len(data) > 5 * 1024 * 1024:
+              raise SystemExit("Image must be non-empty and no larger than 5 MB.")
+
+          signatures = {
+              "webp": lambda b: len(b) >= 12 and b[:4] == b"RIFF" and b[8:12] == b"WEBP",
+              "png": lambda b: b.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
+              "jpg": lambda b: b.startswith(b"\\xff\\xd8\\xff"),
+          }
+          if not signatures[fmt](data):
+              raise SystemExit(f"The uploaded bytes do not match the selected {fmt} format.")
+
+          output = Path("assets/images") / f"{date}.{fmt}"
+          output.parent.mkdir(parents=True, exist_ok=True)
+          if output.exists():
+              raise SystemExit(f"{output} already exists; refusing to overwrite it.")
+          output.write_bytes(data)
+          print(f"Validated {output} ({len(data)} bytes).")
+          PY
+
+      - name: Commit image to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/images/
+          git commit -m "Add daily illustration for ${{ inputs.date }}"
+          git push origin HEAD:main
