@@ -50,8 +50,14 @@
  document.body.appendChild(preview);
  const previewImage=preview.querySelector(".image-lightbox-content");
  const closePreview=()=>{preview.hidden=true;previewImage.removeAttribute("src");document.body.classList.remove("image-lightbox-open");};
+ if("scrollRestoration" in history)history.scrollRestoration="manual";
  const pageScrollPositions=new Map([[location.pathname,window.scrollY]]);
  let activePagePath=location.pathname;
+ const restorePageScroll=path=>{
+  const y=pageScrollPositions.get(path)??0;
+  window.scrollTo(0,y);
+  requestAnimationFrame(()=>{window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));});
+ };
  async function navigatePage(href,addHistory){
   pageScrollPositions.set(activePagePath,window.scrollY);
   const target=new URL(href,location.href);
@@ -67,7 +73,7 @@
    if(addHistory)history.pushState({page:target.pathname},"",target.pathname+target.search+target.hash);
    activePagePath=target.pathname;
    initPage();
-   window.scrollTo({top:pageScrollPositions.get(target.pathname)??0,left:0,behavior:"instant"});
+   restorePageScroll(target.pathname);
   }catch(error){location.href=target.href;}
  }
  document.addEventListener("click",async event=>{
