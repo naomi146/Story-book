@@ -20,7 +20,14 @@
    const cards=group.querySelectorAll(".story-fold");
    const syncImage=()=>group.classList.toggle("story-image-visible",Array.from(cards).some(card=>card.open));
    syncImage();
-   cards.forEach(card=>card.addEventListener("toggle",syncImage));
+   cards.forEach(card=>{
+    const summary=card.querySelector(":scope > summary");
+    if(summary)summary.addEventListener("click",event=>{
+     event.preventDefault();
+     card.open=!card.open;
+    });
+    card.addEventListener("toggle",syncImage);
+   });
   });
  }
  function renderGallery(){
