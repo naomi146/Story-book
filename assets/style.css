@@ -155,3 +155,7 @@ body.image-lightbox-open{overflow:hidden}
 
 /* 修正 details 的內容區在手機版被 display:contents 覆蓋，確保收合時全文隱藏 */
 @media(max-width:760px){.daily-story-cards details.story-fold:not([open])>.story-fold-content{display:none!important}.daily-story-cards details.story-fold[open]>.story-fold-content{display:block!important}}
+
+
+/* 手機版：故事全部收合時，連同日期代表插畫一起隱藏；展開任一篇故事才顯示 */
+@media(max-width:760px){.daily-story-body:not(:has(.story-fold[open]))>.daily-cover{display:none!important}}
