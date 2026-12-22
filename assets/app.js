@@ -64,8 +64,7 @@
   else sharedScrollY=window.scrollY;
  },{passive:true});
  const restorePageScroll=path=>{
-  const frozen=isStatsFrozen();
-  const y=frozen?(pageScrollPositions.get(path)??sharedScrollY):sharedScrollY;
+  const y=pageScrollPositions.has(path)?pageScrollPositions.get(path):sharedScrollY;
   window.scrollTo(0,y);
   requestAnimationFrame(()=>{window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));});
  };
@@ -74,9 +73,15 @@
   const sequence=++navigationSequence;
   if(navigationController)navigationController.abort();
   navigationController=new AbortController();
-  if(isStatsFrozen())pageScrollPositions.set(activePagePath,window.scrollY);
-  else sharedScrollY=window.scrollY;
+  const currentY=window.scrollY;
+  const currentFrozen=isStatsFrozen();
+  if(currentFrozen){
+   pageScrollPositions.set(activePagePath,currentY);
+  }else{
+   sharedScrollY=currentY;
+  }
   const target=new URL(href,location.href);
+  if(currentFrozen&&!pageScrollPositions.has(target.pathname))pageScrollPositions.set(target.pathname,currentY);
   if(target.origin!==location.origin){location.href=target.href;return;}
   try{
    const response=await fetch(target.href,{credentials:"same-origin",signal:navigationController.signal});
