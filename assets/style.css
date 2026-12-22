@@ -50,3 +50,5 @@
 .quick-stats>a[aria-current="page"]{color:var(--rose-dark)!important;background:radial-gradient(ellipse 41px 29px at 50% 50%,rgba(201,143,145,.19) 98%,transparent 100%)!important}
 .quick-stats>a[aria-current="page"]::before{opacity:0!important;content:none!important}
 .quick-stats>a:not([aria-current="page"]){background:transparent!important}
+
+/* deployment retry */
