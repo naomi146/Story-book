@@ -50,7 +50,10 @@
  document.body.appendChild(preview);
  const previewImage=preview.querySelector(".image-lightbox-content");
  const closePreview=()=>{preview.hidden=true;previewImage.removeAttribute("src");document.body.classList.remove("image-lightbox-open");};
+ const pageScrollPositions=new Map([[location.pathname,window.scrollY]]);
+ let activePagePath=location.pathname;
  async function navigatePage(href,addHistory){
+  pageScrollPositions.set(activePagePath,window.scrollY);
   const target=new URL(href,location.href);
   if(target.origin!==location.origin){location.href=target.href;return;}
   try{
@@ -62,7 +65,9 @@
    closePreview();currentMain.replaceWith(nextMain);document.title=doc.title||document.title;
    document.querySelectorAll(".quick-stats a").forEach(a=>{a.removeAttribute("aria-current");if(new URL(a.href).pathname===target.pathname)a.setAttribute("aria-current","page");});
    if(addHistory)history.pushState({page:target.pathname},"",target.pathname+target.search+target.hash);
+   activePagePath=target.pathname;
    initPage();
+   window.scrollTo({top:pageScrollPositions.get(target.pathname)??0,left:0,behavior:"instant"});
   }catch(error){location.href=target.href;}
  }
  document.addEventListener("click",async event=>{
