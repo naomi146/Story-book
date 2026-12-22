@@ -44,3 +44,9 @@
 .site-header{position:relative;top:auto;z-index:1}
 .home-dashboard{position:sticky;position:-webkit-sticky;top:0;z-index:20;background:#fffdfa;box-shadow:0 5px 14px rgba(64,58,56,.08)}
 @media(max-width:760px){.home-dashboard{top:0}}
+
+
+/* 目前分頁的橢圓襯底常駐顯示，不依賴滑鼠 hover */
+.quick-stats>a[aria-current="page"]{color:var(--rose-dark)!important;background:radial-gradient(ellipse 41px 29px at 50% 50%,rgba(201,143,145,.19) 98%,transparent 100%)!important}
+.quick-stats>a[aria-current="page"]::before{opacity:0!important;content:none!important}
+.quick-stats>a:not([aria-current="page"]){background:transparent!important}
