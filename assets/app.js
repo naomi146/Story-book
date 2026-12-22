@@ -39,7 +39,7 @@
         <div class="daily-story-body">
           <div class="daily-cover">${image ? `<img src="${image}" alt="${safe(date)} 晝涼每日故事插畫" loading="lazy">` : `<div class="daily-cover-placeholder"><span class="placeholder-mark">昼 涼</span><strong>今日の物語</strong><small>當日故事插畫預留位置</small></div>`}</div>
           <div class="daily-story-content"><p class="daily-summary-label">TODAY'S STORY</p><p class="daily-summary">${safe(daySummary)}</p>
-            <div class="daily-story-cards">${items.map(x => `<article class="story-card"><span class="card-meta">${safe(x.level || "日常會話")}</span><h3>${safe(x.title)}</h3><p>${safe(x.summary || x.content || "")}</p></article>`).join("")}</div>
+            <div class="daily-story-cards">${items.map(x => `<article class="story-card"><span class="card-meta">${safe(x.level || "日常會話")}</span><h3>${safe(x.title)}</h3><p>${safe(x.summary || "")}</p><p class="story-japanese">${safe(x.content || "")}</p>${x.originalText ? `<details class="correction-details"><summary>查看原句與修正版</summary><div class="correction-columns"><div><strong>最初の文</strong>${x.originalText.map(t => `<p>${safe(t)}</p>`).join("")}</div><div><strong>修正版</strong>${x.corrections.map(t => `<p>${safe(t)}</p>`).join("")}</div></div></details>` : ""}</article>`).join("")}</div>
           </div>
         </div>
       </section>`;
