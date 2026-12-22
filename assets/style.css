@@ -62,3 +62,12 @@
 .image-open-link{display:block;width:100%;height:100%;cursor:zoom-in}
 .image-open-link img{transition:transform .25s ease}
 .image-open-link:hover img{transform:scale(1.025)}
+
+
+/* 網站內圖片燈箱預覽 */
+.image-lightbox[hidden]{display:none!important}
+.image-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;background:rgba(28,23,23,.88);cursor:zoom-out}
+.image-lightbox-content{display:block;max-width:min(94vw,1400px);max-height:calc(100vh - 88px);width:auto;height:auto;object-fit:contain;box-shadow:0 12px 50px rgba(0,0,0,.28);cursor:default}
+.image-lightbox-close{position:absolute;top:16px;right:22px;width:42px;height:42px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font:30px/1 Arial,sans-serif;cursor:pointer}
+body.image-lightbox-open{overflow:hidden}
+@media(max-width:600px){.image-lightbox{padding:58px 12px 16px}.image-lightbox-content{max-width:96vw;max-height:calc(100vh - 82px)}.image-lightbox-close{top:10px;right:12px}}
