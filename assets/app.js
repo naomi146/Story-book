@@ -9,11 +9,46 @@
   $("grammar-count").textContent = grammar.length;
   $("vocab-count").textContent = vocabulary.length;
 
+  const validImage = (value) => {
+    const src = String(value || "").trim();
+    if (/^https:\\/\\//i.test(src) || /^assets\\/images\\/[a-zA-Z0-9._/-]+$/.test(src)) return safe(src);
+    return "";
+  };
   function renderStories() {
     const q = $("story-search").value.trim().toLowerCase();
     const filtered = stories.filter(x => [x.title,x.summary,x.content].join(" ").toLowerCase().includes(q));
     $("story-total").textContent = filtered.length + " 篇";
-    $("story-list").innerHTML = filtered.length ? filtered.map(x => `<article class="story-card"><span class="card-meta">${safe(x.date || "晝涼の小話")}　·　${safe(x.level || "日常會話")}</span><h3>${safe(x.title)}</h3><p>${safe(x.summary || x.content || "")}</p></article>`).join("") : '<div class="empty-state">目前還沒有故事內容。新增故事後，這裡就會出現新的篇章。</div>';
+    if (!filtered.length) {
+      $("story-list").innerHTML = '<div class="empty-state">目前還沒有故事內容。新增故事後，這裡就會出現新的篇章。</div>';
+      $("daily-gallery-list").innerHTML = '<div class="empty-state">每日完成故事後，這裡會收藏當天的代表插畫。</div>';
+      return;
+    }
+    const groups = new Map();
+    filtered.forEach((story, index) => {
+      const date = story.date || "未標示日期";
+      if (!groups.has(date)) groups.set(date, []);
+      groups.get(date).push({...story, _index:index});
+    });
+    const ordered = [...groups.entries()].sort((a,b) => b[0].localeCompare(a[0]));
+    $("story-list").innerHTML = ordered.map(([date, items]) => {
+      const cover = items.find(x => x.image || x.imageUrl) || {};
+      const image = validImage(cover.image || cover.imageUrl);
+      const daySummary = cover.daySummary || cover.summary || "當日故事的代表畫面";
+      return `<section class="daily-story-group">
+        <div class="daily-story-heading"><span class="card-meta">${safe(date)}</span><span class="daily-story-count">${items.length} 篇故事</span></div>
+        <div class="daily-story-body">
+          <div class="daily-cover">${image ? `<img src="${image}" alt="${safe(date)} 晝涼每日故事插畫" loading="lazy">` : `<div class="daily-cover-placeholder"><span class="placeholder-mark">昼 涼</span><strong>今日の物語</strong><small>當日故事插畫預留位置</small></div>`}</div>
+          <div class="daily-story-content"><p class="daily-summary-label">TODAY'S STORY</p><p class="daily-summary">${safe(daySummary)}</p>
+            <div class="daily-story-cards">${items.map(x => `<article class="story-card"><span class="card-meta">${safe(x.level || "日常會話")}</span><h3>${safe(x.title)}</h3><p>${safe(x.summary || x.content || "")}</p></article>`).join("")}</div>
+          </div>
+        </div>
+      </section>`;
+    }).join("");
+    $("daily-gallery-list").innerHTML = ordered.map(([date, items]) => {
+      const cover = items.find(x => x.image || x.imageUrl) || {};
+      const image = validImage(cover.image || cover.imageUrl);
+      return `<article class="gallery-card"><div class="gallery-image">${image ? `<img src="${image}" alt="${safe(date)}故事插畫" loading="lazy">` : `<div class="daily-cover-placeholder"><span class="placeholder-mark">昼 涼</span><strong>今日の物語</strong><small>尚未加入插畫</small></div>`}</div><div class="gallery-caption"><span class="card-meta">${safe(date)}</span><strong>${safe(cover.title || items[0].title || "晝涼の小話")}</strong><small>${items.length} 篇故事</small></div></article>`;
+    }).join("");
   }
   let grammarLevel = "all";
   function renderGrammar() {
