@@ -8,7 +8,7 @@
 <script src="data/content.js" defer></script><script src="assets/app.js" defer></script>
 </head>
 <body>
-<header class="site-header">
+<header class="site-header"><button class="back-button" type="button" onclick="if(history.length>1){history.back()}else{location.href='index.html'}" aria-label="返回上一頁" title="返回上一頁"><span aria-hidden="true">←</span><span>返回</span></button>
 <a class="brand" href="index.html"><span class="brand-mark">昼涼</span><span><strong>晝涼</strong><small>Japanese Story & Study Notes</small></span></a>
 <nav aria-label="主要導覽"><a href="index.html" aria-current="page">故事首頁</a><a href="grammar.html">文法</a><a href="vocabulary.html">單字</a><a href="illustrations.html">每日插畫</a></nav>
 </header>
