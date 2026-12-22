@@ -56,3 +56,9 @@
 
 /* 分頁錨點定位：切換分頁時直接落在下方內容區，避開大型介紹區 */
 #content-area{scroll-margin-top:92px}
+
+
+/* 插畫可點擊開啟原圖 */
+.image-open-link{display:block;width:100%;height:100%;cursor:zoom-in}
+.image-open-link img{transition:transform .25s ease}
+.image-open-link:hover img{transform:scale(1.025)}
