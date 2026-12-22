@@ -38,3 +38,9 @@
 .quick-stats>a[aria-current="page"]{color:var(--rose-dark)}
 .quick-stats>a[aria-current="page"]::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .quick-stats>a:hover::before{opacity:.55;transform:translate(-50%,-50%) scale(1)}
+
+
+/* 統計導覽凍結窗格：捲動到視窗最上緣後固定；頁首隨頁面正常捲動 */
+.site-header{position:relative;top:auto;z-index:1}
+.home-dashboard{position:sticky;position:-webkit-sticky;top:0;z-index:20;background:#fffdfa;box-shadow:0 5px 14px rgba(64,58,56,.08)}
+@media(max-width:760px){.home-dashboard{top:0}}
