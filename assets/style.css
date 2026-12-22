@@ -28,3 +28,13 @@
 /* 統計導覽列：向下捲動至頁面頂端時固定，方便隨時切換分頁 */
 .home-dashboard{position:sticky;top:78px;z-index:4;background:#fffdfa;box-shadow:0 5px 14px rgba(64,58,56,.045)}
 @media(max-width:760px){.home-dashboard{top:108px}}
+
+
+/* 分頁襯底放在頁面中段的四欄統計導覽，不放在右上角主導覽 */
+.site-header nav a{background:transparent!important;color:var(--muted)!important}
+.site-header nav a::before{content:none!important}
+.quick-stats>a{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:60px}
+.quick-stats>a::before{content:"";position:absolute;z-index:-1;width:82px;height:58px;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);border-radius:50%;background:rgba(201,143,145,.17);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.quick-stats>a[aria-current="page"]{color:var(--rose-dark)}
+.quick-stats>a[aria-current="page"]::before{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.quick-stats>a:hover::before{opacity:.55;transform:translate(-50%,-50%) scale(1)}
