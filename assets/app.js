@@ -46,15 +46,8 @@
  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!preview.hidden)closePreview()});
  previewImage.addEventListener("click",event=>event.stopPropagation());
 
- // 切換四欄統計分頁時，保存目前捲動位置；新頁載入後還原相同位置，
- // 讓統計列在視窗中的位置完全不變（無論它目前是否已吸附在頂端）。
+ // 分頁切換時保存視窗位置；新頁在 HTML 解析完成時同步還原，避免先顯示頁首再跳回造成閃屏。
  const scrollKey="storybook-dashboard-scroll-y";
- const savedScroll=sessionStorage.getItem(scrollKey);
- if(savedScroll!==null){
-  sessionStorage.removeItem(scrollKey);
-  const restore=()=>window.scrollTo(0,Number(savedScroll)||0);
-  requestAnimationFrame(()=>requestAnimationFrame(restore));
- }
  document.querySelectorAll(".quick-stats a").forEach(link=>link.addEventListener("click",event=>{
   const href=link.getAttribute("href");
   if(!href)return;
