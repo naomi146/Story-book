@@ -21,15 +21,20 @@
  document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(x=>x.classList.toggle("active",x===b));renderGrammar()}));
  renderStories();renderGallery();renderGrammar();renderVocabulary();
 
- // 切換統計分頁時保留使用者所在區段：只有統計列已捲到頂端並固定時，才跳到新頁的內容區。
+ // 切換四欄統計分頁時，保存目前捲動位置；新頁載入後還原相同位置，
+ // 讓統計列在視窗中的位置完全不變（無論它目前是否已吸附在頂端）。
+ const scrollKey="storybook-dashboard-scroll-y";
+ const savedScroll=sessionStorage.getItem(scrollKey);
+ if(savedScroll!==null){
+  sessionStorage.removeItem(scrollKey);
+  const restore=()=>window.scrollTo(0,Number(savedScroll)||0);
+  requestAnimationFrame(()=>requestAnimationFrame(restore));
+ }
  document.querySelectorAll(".quick-stats a").forEach(link=>link.addEventListener("click",event=>{
-  const dashboard=document.querySelector(".home-dashboard");
-  if(!dashboard)return;
-  const alreadyInContent=window.scrollY+2>=dashboard.offsetTop;
-  if(!alreadyInContent)return;
+  const href=link.getAttribute("href");
+  if(!href)return;
   event.preventDefault();
-  const target=new URL(link.getAttribute("href"),window.location.href);
-  target.hash="content-area";
-  window.location.href=target.href;
+  sessionStorage.setItem(scrollKey,String(window.scrollY));
+  window.location.href=new URL(href,window.location.href).href;
  }));
 })();
