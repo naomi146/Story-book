@@ -4,9 +4,15 @@
  const stories=Array.isArray(data.stories)?data.stories:[],grammar=Array.isArray(data.grammar)?data.grammar:[],vocabulary=Array.isArray(data.vocabulary)?data.vocabulary:[];
  if($("story-count"))$("story-count").textContent=stories.length;if($("grammar-count"))$("grammar-count").textContent=grammar.length;if($("vocab-count"))$("vocab-count").textContent=vocabulary.length;
  const validImage=v=>{const s=String(v||"").trim();return s.startsWith("https://")||(s.startsWith("assets/images/")&&!s.includes(".."))?safe(s):""};
+ function storyMonth(date){const m=String(date||"").match(/^(\\d{4})[-/年](\\d{1,2})/);return m?m[1]+"-"+String(m[2]).padStart(2,"0"):"";}
+ const monthSelect=$("story-month");
+ if(monthSelect){
+  const months=[...new Set(stories.map(x=>storyMonth(x.date)).filter(Boolean))].sort().reverse();
+  monthSelect.innerHTML='<option value="all">所有月份</option>'+months.map(m=>'<option value="'+m+'">'+m.replace("-"," 年 ")+' 月</option>').join("");
+ }
  function renderStories(){
- const search=$("story-search"),list=$("story-list");if(!list)return;const q=search?search.value.trim().toLowerCase():"";
- const filtered=stories.filter(x=>[x.title,x.summary,x.content].join(" ").toLowerCase().includes(q));if($("story-total"))$("story-total").textContent=filtered.length+" 篇";
+ const search=$("story-search"),list=$("story-list");if(!list)return;const q=search?search.value.trim().toLowerCase():"",month=monthSelect?monthSelect.value:"all";
+ const filtered=stories.filter(x=>(month==="all"||storyMonth(x.date)===month)&&[x.title,x.summary,x.content].join(" ").toLowerCase().includes(q));if($("story-total"))$("story-total").textContent=filtered.length+" 篇";
  if(!filtered.length){list.innerHTML='<div class="empty-state">目前還沒有故事內容。</div>';return}
  const groups=new Map();filtered.forEach(s=>{const d=s.date||"未標示日期";if(!groups.has(d))groups.set(d,[]);groups.get(d).push(s)});
  list.innerHTML=[...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([date,items])=>{const cover=items.find(x=>x.image||x.imageUrl)||{},img=validImage(cover.image||cover.imageUrl);
@@ -17,7 +23,7 @@
  list.innerHTML=groups.size?[...groups.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([date,items])=>{const c=items.find(x=>x.image||x.imageUrl)||{},img=validImage(c.image||c.imageUrl);return '<article class="gallery-card"><div class="gallery-image">'+(img?'<a class="image-open-link" href="'+img+'" data-image-preview aria-label="預覽'+safe(date)+'完整插畫"><img src="'+img+'" alt="'+safe(date)+'故事插畫" loading="lazy"></a>':'<div class="daily-cover-placeholder"><span class="placeholder-mark">昼 涼</span><strong>今日の物語</strong><small>尚未加入插畫</small></div>')+'</div><div class="gallery-caption"><span class="card-meta">'+safe(date)+'</span><strong>'+safe(c.title||items[0].title||"晝涼の小話")+'</strong><small>'+items.length+' 篇故事</small></div></article>'}).join(""):'<div class="empty-state">每日完成故事後，這裡會收藏當天的代表插畫。</div>'}
  let level="all";function renderGrammar(){const list=$("grammar-list");if(!list)return;const f=grammar.filter(x=>level==="all"||x.level===level);list.innerHTML=f.length?f.map(x=>'<article class="note-card"><div class="note-card-top"><span class="level-tag">'+safe(x.level||"未分類")+'</span><span class="card-meta">'+safe(x.category||"文法")+'</span></div><h3>'+safe(x.title)+'</h3><p>'+safe(x.explanation||"")+'</p>'+(x.example?'<p class="grammar-example">'+safe(x.example)+(x.translation?"<br>"+safe(x.translation):"")+'</p>':"")+'</article>').join(""):'<div class="empty-state">這個級別的文法筆記尚未新增。</div>'}
  function renderVocabulary(){const list=$("vocab-list");if(!list)return;const q=$("vocab-search")?$("vocab-search").value.trim().toLowerCase():"",lv=$("vocab-level")?$("vocab-level").value:"all";const f=vocabulary.filter(x=>(lv==="all"||x.level===lv)&&[x.word,x.reading,x.meaning,x.example].join(" ").toLowerCase().includes(q));list.innerHTML=f.length?f.map(x=>'<article class="vocab-card"><div class="note-card-top"><span class="level-tag">'+safe(x.level||"未分類")+'</span></div><div class="word">'+safe(x.word)+'</div><div class="reading">'+safe(x.reading||"")+'</div><p class="meaning">'+safe(x.meaning||"")+'</p>'+(x.example?'<p class="grammar-example">'+safe(x.example)+'</p>':"")+'</article>').join(""):'<div class="empty-state">找不到符合條件的單字。</div>'}
- if($("story-search"))$("story-search").addEventListener("input",renderStories);if($("vocab-search"))$("vocab-search").addEventListener("input",renderVocabulary);if($("vocab-level"))$("vocab-level").addEventListener("change",renderVocabulary);
+ if(monthSelect)monthSelect.addEventListener("change",renderStories); if($("story-search"))$("story-search").addEventListener("input",renderStories);if($("vocab-search"))$("vocab-search").addEventListener("input",renderVocabulary);if($("vocab-level"))$("vocab-level").addEventListener("change",renderVocabulary);
  document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(x=>x.classList.toggle("active",x===b));renderGrammar()}));
  renderStories();renderGallery();renderGrammar();renderVocabulary();
 
