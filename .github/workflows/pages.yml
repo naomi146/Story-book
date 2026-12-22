@@ -27,15 +27,32 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Generate optimized illustration thumbnails
+      - name: Generate optimized illustration thumbnails and square iPhone icon
         run: |
           python -m pip install --quiet Pillow
           python - <<'PY'
           from pathlib import Path
-          from PIL import Image, ImageOps
+          from PIL import Image, ImageOps, ImageFilter, ImageEnhance
           source = Path("assets/images")
           target = source / "thumbs"
           target.mkdir(parents=True, exist_ok=True)
+
+          # Build a square home-screen icon without stretching the original landscape artwork.
+          icon_source = source / "2026-12.webp"
+          with Image.open(icon_source) as original:
+              artwork = ImageOps.exif_transpose(original).convert("RGB")
+              size = 512
+              background = ImageOps.fit(artwork, (size, size), method=Image.Resampling.LANCZOS)
+              background = background.filter(ImageFilter.GaussianBlur(26))
+              background = ImageEnhance.Brightness(background).enhance(0.82)
+              foreground = artwork.copy()
+              foreground.thumbnail((size, 330), Image.Resampling.LANCZOS)
+              x = (size - foreground.width) // 2
+              y = (size - foreground.height) // 2
+              background.paste(foreground, (x, y))
+              background.save(source / "apple-touch-icon.png", "PNG", optimize=True)
+
+          # Generate lightweight thumbnails for illustrations.
           for path in source.iterdir():
               if not path.is_file() or path.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
                   continue
