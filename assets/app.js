@@ -11,7 +11,7 @@
 
   const validImage = (value) => {
     const src = String(value || "").trim();
-    if (/^https:\\/\\//i.test(src) || /^assets\\/images\\/[a-zA-Z0-9._/-]+$/.test(src)) return safe(src);
+    if (src.startsWith("https://") || (src.startsWith("assets/images/") && !src.includes(".."))) return safe(src);
     return "";
   };
   function renderStories() {
