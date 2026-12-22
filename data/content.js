@@ -24,7 +24,7 @@ window.STORYBOOK_CONTENT = {
         "涼は医者になりたいです。でも、昼は弁護士になりたいです。",
         "涼と昼は二人とも大学生です。涼は医学が好きです。たまに弁護士にもなりたいと思います。昼は弁護士になりたいので、一生懸命勉強します。"
       ],
-      "image": "assets/images/2026-12-17.svg"
+      "image": "assets/images/2026-12-17.webp"
     },
     {
       "title": "涼と昼の日常—朝",
@@ -56,7 +56,7 @@ window.STORYBOOK_CONTENT = {
         "涼の瞳は、薄いオレンジ色と淡いピンク色が混ざった色です。",
         "昼の髪型は七三分けです。"
       ],
-      "image": "assets/images/2026-12-18.svg"
+      "image": "assets/images/2026-12-18.webp"
     },
     {
       "title": "涼と昼のプロフィール",
