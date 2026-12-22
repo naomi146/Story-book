@@ -39,7 +39,7 @@ jobs:
 
           # Use the newly uploaded artwork as the iPhone home-screen icon.
           # Fit a centered square crop; preserve proportions and never stretch the image.
-          icon_source = source / "2026-12-22.png"
+          icon_source = Path("ICON.png")
           with Image.open(icon_source) as original:
               artwork = ImageOps.exif_transpose(original).convert("RGB")
               icon = ImageOps.fit(
