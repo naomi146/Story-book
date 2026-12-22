@@ -52,3 +52,7 @@
 .quick-stats>a:not([aria-current="page"]){background:transparent!important}
 
 /* deployment retry */
+
+
+/* 分頁錨點定位：切換分頁時直接落在下方內容區，避開大型介紹區 */
+#content-area{scroll-margin-top:92px}
