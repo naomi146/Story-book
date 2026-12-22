@@ -159,3 +159,7 @@ body.image-lightbox-open{overflow:hidden}
 
 /* 手機版：故事全部收合時，連同日期代表插畫一起隱藏；展開任一篇故事才顯示 */
 @media(max-width:760px){.daily-story-body:not(:has(.story-fold[open]))>.daily-cover{display:none!important}}
+
+
+/* 手機版故事插畫由故事卡片實際展開狀態控制 */
+@media(max-width:760px){.daily-story-body>.daily-cover{display:none!important}.daily-story-body.story-image-visible>.daily-cover{display:block!important}}
