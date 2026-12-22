@@ -131,7 +131,7 @@ body.image-lightbox-open{overflow:hidden}
 @media(max-width:900px){
   .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:0}
   .hero-actions .primary-link{flex:0 0 auto;gap:12px;padding:9px 13px;font-size:12px;white-space:nowrap}
-  .hero-actions .mobile-paper-note{display:flex;position:static;flex:0 0 auto;gap:0;padding:5px 9px;transform:rotate(-3deg);box-shadow:0 5px 14px rgba(92,64,50,.10);border:1px solid rgba(226,211,201,.75);background:rgba(255,253,249,.94)}
+  .hero-actions .mobile-paper-note{display:flex;position:static;flex:0 0 auto;gap:0;margin-left:6px;padding:5px 9px;transform:translateX(6px) rotate(-3deg);box-shadow:0 5px 14px rgba(92,64,50,.10);border:1px solid rgba(226,211,201,.75);background:rgba(255,253,249,.94)}
   .hero-actions .mobile-paper-note span,.hero-actions .mobile-paper-note small{font-size:8px;line-height:1.45;white-space:nowrap}
   .hero-actions .mobile-paper-note strong{font-size:14px;line-height:1.45;margin:1px 0}
   .hero-art .paper-note{display:none}
