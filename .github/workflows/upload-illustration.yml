@@ -53,10 +53,12 @@ jobs:
           fmt = os.environ["IMAGE_FORMAT"]
           payload = "".join(os.environ["IMAGE_BASE64"].split())
 
-          if not re.fullmatch(r"20\\d{2}-\\d{2}-\\d{2}", date):
+          if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", date):
               raise SystemExit("Date must use YYYY-MM-DD.")
           if fmt not in {"webp", "png", "jpg"}:
               raise SystemExit("Unsupported image format.")
+          if len(payload) > 60000:
+              raise SystemExit("Base64 input is too large for workflow_dispatch; use a smaller/compressed image.")
           try:
               data = base64.b64decode(payload, validate=True)
           except (binascii.Error, ValueError) as exc:
@@ -67,8 +69,8 @@ jobs:
 
           signatures = {
               "webp": lambda b: len(b) >= 12 and b[:4] == b"RIFF" and b[8:12] == b"WEBP",
-              "png": lambda b: b.startswith(b"\\x89PNG\\r\\n\\x1a\\n"),
-              "jpg": lambda b: b.startswith(b"\\xff\\xd8\\xff"),
+              "png": lambda b: b.startswith(b"\x89PNG\r\n\x1a\n"),
+              "jpg": lambda b: b.startswith(b"\xff\xd8\xff"),
           }
           if not signatures[fmt](data):
               raise SystemExit(f"The uploaded bytes do not match the selected {fmt} format.")
@@ -82,9 +84,11 @@ jobs:
           PY
 
       - name: Commit image to main
+        env:
+          IMAGE_DATE: ${{ inputs.date }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/images/
-          git commit -m "Add daily illustration for ${{ inputs.date }}"
+          git commit -m "Add daily illustration for $IMAGE_DATE"
           git push origin HEAD:main
