@@ -136,3 +136,19 @@ body.image-lightbox-open{overflow:hidden}
   .hero-actions .mobile-paper-note strong{font-size:14px;line-height:1.45;margin:1px 0}
   .hero-art .paper-note{display:none}
 }
+
+
+/* 手機版故事卡片可獨立摺疊；桌面版維持原本完整展開 */
+@media(max-width:760px){
+ .daily-story-cards .story-fold{display:block;min-height:0;padding:16px;cursor:pointer}
+ .daily-story-cards .story-fold>summary{list-style:none;position:relative;padding-right:8px}
+ .daily-story-cards .story-fold>summary::-webkit-details-marker{display:none}
+ .daily-story-cards .story-fold>summary h3{margin:8px 0 6px;font-size:16px}
+ .daily-story-cards .story-fold>summary>p{font-size:12px;color:var(--muted);margin:0}
+ .story-fold-hint{display:inline-block;margin-top:11px;color:var(--rose-dark);font-size:11px}
+ .story-fold[open] .story-fold-hint::after{content:""}
+ .story-fold[open] .story-fold-hint{font-size:0}
+ .story-fold[open] .story-fold-hint::before{content:"收合故事內容　−";font-size:11px}
+ .story-fold-content{padding-top:4px}
+}
+@media(min-width:761px){.story-fold{display:flex}.story-fold>summary{display:contents}.story-fold>summary h3{order:2}.story-fold>summary .card-meta{order:1}.story-fold>summary p{order:3}.story-fold-hint{display:none}.story-fold-content{display:contents}.story-fold-content>.story-japanese{order:4}.story-fold-content>.correction-details{order:5}}
