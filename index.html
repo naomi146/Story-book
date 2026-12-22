@@ -1,72 +1,8 @@
 <!doctype html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f0ea">
-  <meta name="description" content="晝涼的日文小故事、JLPT N1～N5 文法與單字學習手帳。">
-  <title>晝涼｜日文故事與學習手帳</title>
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="data/content.js" defer></script>
-  <script src="assets/app.js" defer></script>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="晝涼首頁"><span class="brand-mark">昼涼</span><span><strong>晝涼</strong><small>Japanese Story & Study Notes</small></span></a>
-    <nav aria-label="主要導覽">
-      <a href="#stories">小故事</a><a href="#daily-gallery">每日插畫</a><a href="#grammar">文法整理</a><a href="#vocabulary">單字本</a><a href="#characters">角色介紹</a>
-    </nav>
-  </header>
-
-  <main id="home">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">A LITTLE WORLD OF JAPANESE</p>
-        <h1>在晝與涼的日常裡，<br><em>慢慢學會日文。</em></h1>
-        <p class="hero-intro">收藏兩人的日文小故事，也把故事裡遇見的文法與單字，整理成自己的學習手帳。</p>
-        <a class="primary-link" href="#stories">開始閱讀 <span>↗</span></a>
-      </div>
-      <div class="hero-art" aria-label="晝涼學習手帳裝飾">
-        <div class="sun"></div><div class="moon">☾</div><div class="paper-note"><span>今日のひとこと</span><strong>一歩ずつ。</strong><small>一步一步來。</small></div>
-        <span class="decor decor-one">✳</span><span class="decor decor-two">✦</span>
-      </div>
-    </section>
-
-    <section class="quick-stats" aria-label="內容分類">
-      <a href="#stories"><span class="stat-number" id="story-count">0</span><span>篇小故事</span></a>
-      <a href="#grammar"><span class="stat-number" id="grammar-count">0</span><span>則文法筆記</span></a>
-      <a href="#vocabulary"><span class="stat-number" id="vocab-count">0</span><span>個單字</span></a>
-      <div><span class="stat-number">N1–N5</span><span>JLPT 分級整理</span></div>
-    </section>
-
-    <section class="content-section" id="stories">
-      <div class="section-heading"><div><p class="eyebrow">STORY COLLECTION</p><h2>晝涼の小話</h2></div><p>從日常對話開始，讀懂句子裡的語氣與心情。</p></div>
-      <div class="toolbar"><input id="story-search" type="search" placeholder="搜尋故事標題或內容…" aria-label="搜尋故事"><span id="story-total" class="muted"></span></div>
-      <div id="story-list" class="daily-story-list"></div>
-    </section>
-
-    <section class="content-section daily-gallery-section" id="daily-gallery"><div class="section-heading"><div><p class="eyebrow">DAILY STORY ILLUSTRATIONS</p><h2>每日故事插畫</h2></div><p>每一天一張圖，收藏晝與涼當日故事的共同記憶。</p></div><div id="daily-gallery-list" class="daily-gallery-list"></div></section>\n\n    <section class="content-section study-section" id="grammar">
-      <div class="section-heading"><div><p class="eyebrow">GRAMMAR NOTES</p><h2>文法整理</h2></div><p>依 JLPT N1～N5 分級，整理句型、接續與例句。</p></div>
-      <div class="level-tabs" data-target="grammar" role="group" aria-label="文法級別">
-        <button class="level-tab active" data-level="all">全部</button><button class="level-tab" data-level="N5">N5</button><button class="level-tab" data-level="N4">N4</button><button class="level-tab" data-level="N3">N3</button><button class="level-tab" data-level="N2">N2</button><button class="level-tab" data-level="N1">N1</button>
-      </div>
-      <div id="grammar-list" class="note-list"></div>
-    </section>
-
-    <section class="content-section" id="vocabulary">
-      <div class="section-heading"><div><p class="eyebrow">VOCABULARY BOOK</p><h2>單字本</h2></div><p>收錄讀音、中文意思與實際使用例句。</p></div>
-      <div class="toolbar"><input id="vocab-search" type="search" placeholder="搜尋日文、假名或中文…" aria-label="搜尋單字">
-        <select id="vocab-level" aria-label="單字級別"><option value="all">全部級別</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select>
-      </div>
-      <div id="vocab-list" class="vocab-grid"></div>
-    </section>
-
-    <section class="character-section" id="characters">
-      <div><p class="eyebrow">THE CHARACTERS</p><h2>關於晝與涼</h2><p>這裡記錄兩人的角色設定，讓每一篇故事都維持一致的個性與世界觀。</p></div>
-      <article class="character-card"><span class="character-label">昼（ひる）</span><h3>溫柔，也認真。</h3><p>平時溫柔，對涼尤其如此；學習時認真嚴謹，和涼相處時則會放鬆下來。現在是大學生，將來想成為律師。</p><small>髮型：七三分け</small></article>
-      <article class="character-card"><span class="character-label">涼（りょう）</span><h3>喜歡醫學，想成為醫生。</h3><p>現在是大學生，喜歡醫學，將來想成為醫生；也曾提到偶爾想成為律師。涼與昼都是男性，兩人是情侶。</p><small>髮色：接近白色的淡粉色｜眼睛：淡橘色與淡粉色調，並非異色瞳</small></article>
-    </section>
-  </main>
-  <footer><span>晝涼 · Japanese Story & Study Notes</span><span>一歩ずつ、言葉を自分のものに。</span></footer>
-</body>
-</html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f0ea"><meta name="description" content="晝涼的日文故事與 JLPT 學習手帳。"><title>首頁｜晝涼</title><link rel="stylesheet" href="assets/style.css"><script src="data/content.js" defer></script><script src="assets/app.js" defer></script></head><body><header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">昼涼</span><span><strong>晝涼</strong><small>Japanese Story & Study Notes</small></span></a>
+<nav aria-label="主要導覽"><a href="index.html">首頁</a><a href="stories.html">故事</a><a href="grammar.html">文法</a><a href="vocabulary.html">單字</a><a href="illustrations.html">每日插畫</a></nav>
+</header><main id="home"><section class="hero"><div class="hero-copy"><p class="eyebrow">A LITTLE WORLD OF JAPANESE</p><h1>在晝與涼的日常裡，<br><em>慢慢學會日文。</em></h1><p class="hero-intro">收藏兩人的日文小故事，也把故事裡遇見的文法與單字，整理成自己的學習手帳。</p><a class="primary-link" href="stories.html">開始閱讀 <span>↗</span></a></div><div class="hero-art" aria-label="晝涼學習手帳裝飾"><div class="sun"></div><div class="moon">☾</div><div class="paper-note"><span>今日のひとこと</span><strong>一歩ずつ。</strong><small>一步一步來。</small></div><span class="decor decor-one">✳</span><span class="decor decor-two">✦</span></div></section>
+<section class="quick-stats"><a href="stories.html"><span class="stat-number" id="story-count">0</span><span>篇小故事</span></a><a href="grammar.html"><span class="stat-number" id="grammar-count">0</span><span>則文法筆記</span></a><a href="vocabulary.html"><span class="stat-number" id="vocab-count">0</span><span>個單字</span></a><div><span class="stat-number">N1–N5</span><span>JLPT 分級整理</span></div></section>
+<section class="content-section"><div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>學習手帳目錄</h2></div><p>選擇想閱讀的內容，進入獨立頁面。</p></div><div class="portal-grid"><a class="portal-card" href="stories.html"><span>01 / STORY</span><h2>故事</h2><p>晝與涼的日常、原句與修正紀錄。</p></a><a class="portal-card" href="grammar.html"><span>02 / GRAMMAR</span><h2>文法</h2><p>JLPT N1～N5 文法分類筆記。</p></a><a class="portal-card" href="vocabulary.html"><span>03 / VOCABULARY</span><h2>單字</h2><p>日文讀音、中文意思與例句。</p></a><a class="portal-card" href="illustrations.html"><span>04 / ILLUSTRATION</span><h2>每日插畫</h2><p>依日期收藏每日故事代表圖。</p></a></div></section>
+<section class="character-section"><div><p class="eyebrow">THE CHARACTERS</p><h2>關於晝與涼</h2><p>兩位男性角色的設定與日常，是這本日文手帳的故事核心。</p></div><article class="character-card"><span class="character-label">昼（ひる）</span><h3>溫柔，也認真。</h3><p>平時溫柔，對涼尤其如此；學習時認真嚴謹，和涼相處時則會放鬆下來。現在是大學生，將來想成為律師。</p><small>髮型：七三分け</small></article><article class="character-card"><span class="character-label">涼（りょう）</span><h3>喜歡醫學，想成為醫生。</h3><p>涼是男性，現在是大學生，喜歡醫學，將來想成為醫生；也曾提到偶爾想成為律師。</p><small>髮色：接近白色的淡粉色｜眼睛：淡橘色與淡粉色調，並非異色瞳</small></article></section></main><footer><span>晝涼 · Japanese Story & Study Notes</span><span>一歩ずつ、言葉を自分のものに。</span></footer></body></html>
