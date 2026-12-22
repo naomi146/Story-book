@@ -20,4 +20,16 @@
  if($("story-search"))$("story-search").addEventListener("input",renderStories);if($("vocab-search"))$("vocab-search").addEventListener("input",renderVocabulary);if($("vocab-level"))$("vocab-level").addEventListener("change",renderVocabulary);
  document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(b=>b.addEventListener("click",()=>{level=b.dataset.level;document.querySelectorAll('[data-target="grammar"] .level-tab').forEach(x=>x.classList.toggle("active",x===b));renderGrammar()}));
  renderStories();renderGallery();renderGrammar();renderVocabulary();
+
+ // 切換統計分頁時保留使用者所在區段：只有統計列已捲到頂端並固定時，才跳到新頁的內容區。
+ document.querySelectorAll(".quick-stats a").forEach(link=>link.addEventListener("click",event=>{
+  const dashboard=document.querySelector(".home-dashboard");
+  if(!dashboard)return;
+  const alreadyInContent=window.scrollY+2>=dashboard.offsetTop;
+  if(!alreadyInContent)return;
+  event.preventDefault();
+  const target=new URL(link.getAttribute("href"),window.location.href);
+  target.hash="content-area";
+  window.location.href=target.href;
+ }));
 })();
