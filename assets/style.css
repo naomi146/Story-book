@@ -86,3 +86,30 @@ body.image-lightbox-open{overflow:hidden}
 
 /* Hero 插畫：整體透明度 80%，外緣進一步柔化 */
 .hero-art img{opacity:.8;-webkit-mask-image:radial-gradient(ellipse 88% 86% at center,#000 55%,rgba(0,0,0,.94) 68%,rgba(0,0,0,.72) 79%,rgba(0,0,0,.38) 89%,transparent 100%);mask-image:radial-gradient(ellipse 88% 86% at center,#000 55%,rgba(0,0,0,.94) 68%,rgba(0,0,0,.72) 79%,rgba(0,0,0,.38) 89%,transparent 100%)}
+
+
+/* Hero 插畫：橢圓水彩暈染邊緣，保留 80% 透明度 */
+.hero-art img{
+  opacity:.8;
+  -webkit-mask-image:
+    radial-gradient(ellipse 86% 73% at 50% 49%,
+      #000 48%,
+      rgba(0,0,0,.98) 57%,
+      rgba(0,0,0,.88) 65%,
+      rgba(0,0,0,.66) 73%,
+      rgba(0,0,0,.34) 82%,
+      rgba(0,0,0,.12) 89%,
+      transparent 97%);
+  mask-image:
+    radial-gradient(ellipse 86% 73% at 50% 49%,
+      #000 48%,
+      rgba(0,0,0,.98) 57%,
+      rgba(0,0,0,.88) 65%,
+      rgba(0,0,0,.66) 73%,
+      rgba(0,0,0,.34) 82%,
+      rgba(0,0,0,.12) 89%,
+      transparent 97%);
+  filter:saturate(.82) brightness(1.025) contrast(.94)
+    drop-shadow(0 10px 16px rgba(166,126,112,.10))
+    drop-shadow(0 18px 28px rgba(166,126,112,.07));
+}
