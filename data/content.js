@@ -606,7 +606,7 @@ window.STORYBOOK_CONTENT = {
       "reading": "さわがしい",
       "meaning": "吵鬧、喧鬧",
       "example": "下校時間、教室は騒がしい。"
-    }
+    },
     {
       "level": "N5",
       "word": "皆さん",
